@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>EDIT_IN</title>
+<meta name="claude:search" content="EDIT_IN KUA Kecamatan Wuluhan: alat edit PDF dan gambar yang berjalan di browser. Edit PDF: gabung beberapa PDF, urutkan, putar dan hapus halaman, tempel tanda tangan dan stempel, lalu kompres dengan seragam A4. Mirip alat gabung dan kompres PDF untuk dokumen resmi. Juga kompres gambar JPG, PNG dan WebP dengan target ukuran dalam KB, serta putar gambar. Tampilan hijau dan emas ala Kementerian Agama dengan kop Kantor Urusan Agama Kecamatan Wuluhan dan tab PDF dan Gambar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<meta name="theme-color" content="#064d33">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7ef;--card:#fff;--tx:#101828;--mut:#667085;--bd:#efe3b8;--ac:#0b7a4b;--gold:#d4a017;--field:#f1f3fa;--ok:#eef7f1;--sh:0 10px 30px #0a4d3318;--gbtn:linear-gradient(90deg,#064d33,#0f9a60);--gtxt:linear-gradient(180deg,#f9e79a,#d9a81d);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08130e;--card:#0f2219;--tx:#eaf5ee;--mut:#9bb8a8;--bd:#2a4a37;--ac:#3be8a4;--field:#17301f;--ok:#12301f;--sh:0 10px 30px #0008;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08130e;--card:#0f2219;--tx:#eaf5ee;--mut:#9bb8a8;--bd:#2a4a37;--ac:#3be8a4;--field:#17301f;--ok:#12301f;--sh:0 10px 30px #0008;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.kop{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(90deg,#064d33,#043c29);border-bottom:3px solid #c9a227}
+.klogo{height:54px;width:auto;flex:none;filter:drop-shadow(0 2px 6px #0006)}
+.kt{display:flex;flex-direction:column;line-height:1.25}.kt b{color:#fff;font-weight:700;font-size:1.05rem}.kt span{color:#e7c14a;font-weight:500;font-size:.95rem}
+.hero{position:relative;text-align:center;color:#fff;padding:26px 16px 74px;border-radius:0 0 44px 44px;background:radial-gradient(420px 260px at 88% 0%,#8fb36a66,transparent 70%),linear-gradient(165deg,#064d33 0%,#0a6a43 55%,#17a06a 100%)}
+.appicon{width:92px;height:92px;margin:0 auto 10px;filter:drop-shadow(0 10px 18px #0006)}.appicon svg{width:100%;height:100%}
+h1{margin:0;font:800 2.5rem/1.1 "Poppins",system-ui,sans-serif;letter-spacing:.1em;background:var(--gtxt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px #0004)}
+.hero p{margin:6px 0 0;font-weight:500;font-size:1.05rem}.hero small{display:block;margin-top:4px;opacity:.8;font-size:.76rem}
+main{max-width:980px;margin:0 auto;padding:0 14px 40px}
+h2{font:700 1.2rem/1.3 "Poppins",system-ui,sans-serif;margin:6px 0 4px;text-align:center}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:22px 18px;margin:16px 0;box-shadow:var(--sh)}
+.lbl{display:block;width:max-content;margin:0 auto 4px;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--ac);background:var(--ok);padding:4px 12px;border-radius:999px}
+.mut{color:var(--mut);font-size:.86rem}
+.drop{border:2px dashed var(--ac);border-radius:20px;padding:32px 14px;text-align:center;cursor:pointer;color:var(--mut);transition:.2s;background:var(--ok)}
+.drop:hover,.drop.on{box-shadow:0 0 0 4px #0f9a6026;transform:translateY(-1px)}
+button,.btn{font:inherit;font-weight:500;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:9px 14px;cursor:pointer;transition:.15s}
+button:hover,.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+button.p{background:var(--gbtn);color:#fff;border:1.5px solid #d4a017;border-radius:999px;font-weight:600;font-size:1.02rem;padding:13px 28px;box-shadow:0 10px 22px #0f9a6044}
+button.p:hover{filter:brightness(1.08)}
+button.sm{padding:4px 9px;border-radius:10px;font-size:.85rem}
+button.act{border-color:var(--ac);background:var(--ok);color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.grow{flex:1;min-width:80px}
+#fl .row{background:var(--field);border-radius:14px;padding:9px 14px;margin-top:8px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+.tools>div{border-radius:20px;padding:14px;background:var(--ok)}
+.tools img{max-height:64px;max-width:100%;background:repeating-conic-gradient(#8882 0 25%,#0000 0 50%) 0 0/12px 12px;border-radius:8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{border:1px solid var(--bd);border-radius:18px;padding:8px;background:var(--ok);transition:.2s}
+.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.pv{position:relative;overflow:hidden;background:#fff;line-height:0;border-radius:10px;box-shadow:0 1px 4px #0003}
+.pv canvas{width:100%;height:auto}
+.ov{position:absolute;touch-action:none;cursor:grab;outline:1.5px dashed var(--gold);border-radius:2px}
+.bar{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pv,.pv canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.card.lift{position:relative;z-index:30;pointer-events:none;transition:none;opacity:.93;box-shadow:0 16px 40px #0007}
+.card.drop{outline:2px dashed var(--gold);outline-offset:2px;background:var(--ok)}
+input[type=range]{accent-color:var(--ac)}
+#dlg{position:fixed;inset:0;background:#02100a99;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;z-index:20}
+#dlg.on{display:flex}#dlg>div{background:var(--card);border-radius:24px;padding:18px;width:100%;max-width:640px;box-shadow:0 20px 60px #0008}
+#dc{width:100%;height:auto;border:1px solid var(--bd);border-radius:14px;background:#fff;touch-action:none;cursor:crosshair}
+input[type=number],select{font:inherit;padding:10px 12px;border:0;border-radius:14px;background:var(--field);color:var(--tx)}
+input[type=number]{width:100px}
+input[type=number]:focus,select:focus{outline:2px solid var(--ac)}
+input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
+#st,#ist{min-height:1.4em;margin-top:10px;font-weight:600;color:var(--ac)}
+.tabs{display:flex;gap:6px;position:relative;z-index:2;margin:-36px 0 4px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:var(--sh)}
+.tabs .tab{flex:1;border:0;background:transparent;border-radius:999px;padding:11px;font-weight:600}
+.tabs .tab.act{background:var(--gbtn);color:#fff}
+.it{display:flex;gap:10px;align-items:center;border-radius:16px;padding:8px;margin-top:8px;background:var(--field);flex-wrap:wrap}
+.it img{width:56px;height:56px;object-fit:cover;border-radius:12px;flex:none}
+.it .grow{word-break:break-all}
+.dl{vertical-align:-3px;margin-right:6px}.sm .dl,button.sm .dl{margin:0;vertical-align:-3px}
+.pi{vertical-align:-4px;margin-right:6px}
+.card{position:relative;min-width:0}
+.cap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.sel{outline:3px solid #0b7a4b;outline-offset:1px}
+.card.sel::after{content:"✓";position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#0b7a4b;color:#fff;display:grid;place-items:center;font-weight:700;z-index:3}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.si{color:#2f45c9;vertical-align:-4px}:root[data-theme="dark"] .si{color:#8da2ff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#064d33;color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;box-shadow:0 8px 24px #0006}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tr{color:#e5252a}:root[data-theme="dark"] .tr{color:#ff7b7e}
+button.del:hover{background:#e5252a18;border-color:#e5252a}
+.sub{margin:0 0 4px;text-align:center;color:var(--mut);font-size:.86rem}
+.fl{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:16px;text-align:left;background:var(--card);border:1.5px solid var(--bd)}
+.tile b{font-weight:600}.tile small{color:var(--mut);font-size:.74rem}
+.tile.act{border-color:var(--ac);background:var(--ok);box-shadow:0 0 0 3px #0f9a6022}.tile.act b{color:var(--ac)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fld{display:block}.fld>span{display:block;font-size:.82rem;font-weight:500;margin-bottom:4px}
+.inp{display:flex;align-items:center;gap:6px;background:var(--field);border-radius:14px;padding:0 14px}
+.inp input[type=number]{flex:1;min-width:0;width:100%;background:transparent;border:0;border-radius:0;padding:12px 0;font:inherit;color:var(--tx)}
+.inp input[type=number]:focus{outline:none}.inp:focus-within{box-shadow:0 0 0 2px var(--ac)}
+.inp em{font-style:normal;color:var(--mut);font-size:.8rem}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--ok);cursor:pointer;position:relative;margin:14px 0}
+.swt b{display:block;font-weight:600}.swt small{color:var(--mut);font-size:.78rem;line-height:1.3;display:block}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.knob{flex:none;width:46px;height:26px;border-radius:999px;background:#b9c3cc;position:relative;transition:.2s}
+.knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.sw input:checked~.knob{background:#0f9a60}.sw input:checked~.knob::after{left:23px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#fff7e0;color:#6b4e00;font-size:.82rem;margin:0 0 14px}
+:root[data-theme="dark"] .note{background:#2b2410;color:#f2d98a}
+button.p.wide{width:100%;padding:14px}
+.prog{height:8px;border-radius:99px;background:var(--field);overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--gbtn);transition:width .25s}
+#st:empty{min-height:0;margin:0}#st{text-align:center}
+.res{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px;border-radius:18px;background:var(--ok);border:1.5px solid var(--ac)}
+.rk{flex:none;width:36px;height:36px;border-radius:50%;background:#0f9a60;color:#fff;display:grid;place-items:center;font-weight:700}
+.res b{display:block}.res .p{margin-left:auto}
+.warn{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff2f0;color:#9b2c1d;font-size:.84rem}
+:root[data-theme="dark"] .warn{background:#331614;color:#ffb4ad}
+#vw{position:fixed;inset:0;z-index:40;background:#0b1410f2;display:none;flex-direction:column}
+#vw.on{display:flex}
+.vb{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#064d33;color:#fff}
+.vb button{background:#ffffff26;color:#fff;border:0;min-width:38px;font-size:1.05rem}
+.vb .mut{color:#d7efe3;min-width:46px;text-align:center}
+.vs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px}
+#vc{position:relative;width:100%;margin:0 auto;background:#fff;line-height:0;box-shadow:0 8px 30px #0008}
+.vl{padding:60px 20px;text-align:center;color:#555;line-height:1.4}
+.cur{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:var(--ok);border:1px solid var(--bd)}
+.cur small{display:block;color:var(--mut);font-size:.72rem}.cur b{font-size:1.2rem}
+.res{display:block}.rh{display:flex;align-items:center;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats>div{background:var(--card);border-radius:14px;padding:10px 6px;text-align:center}
+.stats small{display:block;color:var(--mut);font-size:.72rem}.stats b{font-size:.98rem}
+.stats .sv b{color:#0f9a60;font-size:1.2rem}.stats .sv.bad b{color:#d93025}
+.res .p{margin-left:0}
+.inp select{flex:1;width:100%;background:transparent;border:0;border-radius:0;padding:12px 0;font:inherit;color:var(--tx);outline:none}
+#ist:empty{min-height:0;margin:0}#ist{text-align:center}
+.ft .cr{max-width:440px;margin:12px auto 0;padding-top:12px;border-top:1px solid var(--bd);letter-spacing:.02em;font-weight:400;font-size:.78rem;line-height:1.55}
+.ft .cr b{color:var(--tx);font-weight:600}
+.di{width:76px;height:76px;margin:0 auto 10px;filter:drop-shadow(0 8px 12px #0003);animation:dfl 3.2s ease-in-out infinite}
+.di svg{width:100%;height:100%;overflow:visible}
+.darr{animation:dar 1.4s ease-in-out infinite}
+.drop.on .di{animation-duration:.9s}.drop.on .darr{animation-duration:.6s}
+@keyframes dfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dar{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ft{text-align:center;margin-top:24px;font-size:.72rem;font-weight:500;letter-spacing:.1em;color:var(--mut)}
+.kt{flex:1;min-width:0}
+.tg{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:linear-gradient(135deg,#f9e79a,#d4a017);color:#4a3200;box-shadow:0 4px 14px #0005;cursor:pointer}
+.tg:hover{transform:scale(1.08)}.tg.rot svg{animation:rot .6s ease}
+@keyframes rot{from{transform:rotate(-180deg) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.appicon{position:relative;cursor:pointer;animation:fl 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.appicon::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#f5c54266,transparent 68%);animation:pl 2.8s ease-in-out infinite;z-index:-1}
+.appicon.spin svg{animation:sp .8s ease}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pl{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes sp{to{transform:rotate(360deg) scale(1)}}
+.pen{animation:wr 2.4s ease-in-out infinite}
+@keyframes wr{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,4px)}}
+.ln{transform-box:fill-box;transform-origin:left center;animation:ln 2.4s ease-in-out infinite}.ln.l2{animation-delay:.5s}
+@keyframes ln{0%{transform:scaleX(.2)}60%,100%{transform:scaleX(1)}}
+h1{background:linear-gradient(110deg,#d9a81d 25%,#fff4b8 45%,#f9e79a 50%,#d9a81d 75%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+@media (max-width:520px){h1{font-size:2.1rem}.klogo{height:48px}.sec{padding:18px 14px;border-radius:24px}}
+</style><script>try{var _t=localStorage.getItem('edit_in_theme');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t}catch(e){}</script></head><body><div class="kop"><img class="klogo" alt="Logo Kementerian Agama" src="data:image/png;base64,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"><div class="kt"><b>Kantor Urusan Agama</b><span>Kecamatan Wuluhan</span></div><button class="tg" id="tg" aria-label="Ganti tema"></button></div>
+<section class="hero"><div class="appicon"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d7a4c"/><stop offset="1" stop-color="#05452d"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e79a"/><stop offset="1" stop-color="#d4a017"/></linearGradient></defs><rect x="3" y="3" width="94" height="94" rx="25" fill="url(#ga)" stroke="url(#gb)" stroke-width="4"/><rect x="22" y="18" width="42" height="56" rx="6" fill="#fffbea"/><rect x="29" y="28" width="28" height="4" rx="2" fill="url(#gb)"/><rect class="ln" x="29" y="38" width="28" height="4" rx="2" fill="#c7d9cf"/><rect class="ln l2" x="29" y="48" width="20" height="4" rx="2" fill="#c7d9cf"/><g class="pen"><g transform="rotate(38 68 62)"><rect x="61" y="30" width="14" height="44" rx="3" fill="url(#gb)"/><polygon points="61,74 75,74 68,88" fill="#fffbea"/><polygon points="65,82 71,82 68,88" fill="#064d33"/></g></g></svg></div><h1>EDIT_IN</h1><p>Edit PDF &amp; Gambar</p><small>🔒 Diproses di peramban Anda, tanpa unggah ke server</small></section>
+<main>
+<nav class="tabs"><button class="tab act" data-t="pdf"><svg class="pi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e5252a"/><path d="M14 2l5 5h-4a1 1 0 0 1-1-1z" fill="#ff9a9d"/><text x="11.6" y="17.6" font-size="6.4" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif">PDF</text></svg>Edit PDF</button><button class="tab" data-t="img">🖼️ Edit Gambar</button></nav>
+<div id="tab-pdf">
+
+<section class="sec"><div class="lbl">LANGKAH 1</div><h2>Pilih file PDF</h2>
+<div class="drop" id="dz"><div class="di"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 4h24l14 14v36a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#e5252a"/><path d="M38 4l14 14H42a4 4 0 0 1-4-4z" fill="#ff9a9d"/><text x="30" y="33" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif">PDF</text><g class="darr"><circle cx="48" cy="48" r="12.5" fill="#0f9a60" stroke="#fff" stroke-width="3"/><path d="M48 54V42M42.5 47.5L48 42l5.5 5.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>Klik atau seret file PDF ke sini<br><span class="mut">Boleh beberapa file sekaligus</span></div>
+<input id="fi" type="file" accept="application/pdf,.pdf" multiple hidden>
+<div id="fl"></div></section>
+
+<section class="sec" id="s2" hidden><div class="lbl">LANGKAH 2</div><h2>Pratinjau, urutan, rotasi, TTD &amp; stempel</h2>
+<div class="tools">
+<div><b>✍️ Tanda tangan</b><div class="row"><button id="bd">Gambar</button><label class="btn">Unggah PNG/JPEG<input id="fs" type="file" accept="image/png,image/jpeg" hidden></label></div><div id="sp" class="mut">Belum ada</div></div>
+<div><b><svg class="si" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-width="1.8"/><circle cx="12" cy="12" r="7.6" stroke-width="1.1" stroke-dasharray="1.7 1.2"/><polygon points="12,7.8 13,10.62 15.99,10.7 13.62,12.53 14.47,15.4 12,13.7 9.53,15.4 10.38,12.53 8.01,10.7 11,10.62" fill="currentColor" stroke="none"/></svg> Stempel</b><div class="row"><label class="btn">Unggah PNG transparan<input id="ft" type="file" accept="image/png" hidden></label></div><div id="tp" class="mut">Belum ada</div></div>
+</div>
+<p class="mut">Siapkan TTD/stempel, lalu tekan ✍️ (TTD) atau ikon stempel bulat pada kartu halaman. Geser gambar di atas halaman, atur ukuran dengan slider. Tekan lama sebuah halaman lalu geser ke halaman lain untuk memindah urutannya. Ketuk gambar halaman (atau ikon kaca pembesar) untuk melihatnya lebih besar dan tajam. <span id="cnt"></span></p>
+<div class="row" id="ptb"></div>
+<div id="grid"></div></section>
+
+<section class="sec" id="s3" hidden><div class="lbl">LANGKAH 3</div><h2>Kompresi &amp; unduh</h2>
+<p class="sub">Pilih tingkat kompresi, atau isi target ukuran total agar diatur otomatis.</p>
+<div class="cur"><div><small>Ukuran saat ini (sebelum dikompres)</small><b id="cur">—</b></div><span class="mut" id="curs"></span></div>
+<div class="fl">Tingkat kompresi</div>
+<div class="tiles" id="lv"></div>
+<div class="fl">Pengaturan lanjutan</div>
+<div class="fields">
+<label class="fld"><span>Kualitas JPEG</span><div class="inp"><input id="q" type="number" min="40" max="95" value="65"><em>%</em></div></label>
+<label class="fld"><span>Resolusi</span><div class="inp"><input id="dpi" type="number" min="72" max="300" value="150"><em>DPI</em></div></label>
+<label class="fld"><span>Target total</span><div class="inp"><input id="ptg" type="number" min="0" placeholder="Opsional"><em>KB</em></div></label>
+</div>
+<label class="sw"><span class="swt"><b>Seragamkan ke A4</b><small>Semua halaman menjadi A4, potret atau lanskap menyesuaikan</small></span><input type="checkbox" id="a4" checked><i class="knob"></i></label>
+<div class="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>Kualitas dibatasi minimal 40 agar QR Code dan TTE tetap terbaca. Jika target KB diisi, kualitas dan resolusi diatur otomatis.</span></div>
+<button class="p wide" id="go">Proses PDF</button>
+<div class="prog" id="pgb" hidden><i id="pgi"></i></div>
+<div id="st" role="status"></div>
+<div class="res" id="res" hidden><div class="rh"><span class="rk">✓</span><div class="grow"><b id="rt"></b><div class="mut" id="rs"></div></div></div>
+<div class="stats"><div><small>Sebelum</small><b id="rb"></b></div><div><small>Sesudah</small><b id="ra"></b></div><div class="sv"><small>Hemat</small><b id="rp"></b></div></div>
+<button class="p wide" id="sv"><svg class="dl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Simpan PDF</button></div>
+<div class="warn" id="rw" hidden></div>
+</section>
+</div>
+<div id="tab-img" hidden>
+<section class="sec"><div class="lbl">KOMPRES GAMBAR</div><h2>Pilih gambar</h2>
+<div class="drop" id="idz"><div class="di"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="46" height="46" rx="9" fill="#2f7be5"/><circle cx="20" cy="20" r="5" fill="#ffe27a"/><polygon points="12,46 23,32 31,41 38,34 47,46" fill="#fff" opacity=".95"/><g class="darr"><circle cx="48" cy="48" r="12.5" fill="#0f9a60" stroke="#fff" stroke-width="3"/><path d="M48 54V42M42.5 47.5L48 42l5.5 5.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>Klik atau seret gambar ke sini<br><span class="mut">JPG, PNG, WebP · boleh banyak sekaligus</span></div>
+<input id="ifi" type="file" accept="image/*" multiple hidden>
+<div id="ilist"></div></section>
+<section class="sec"><div class="lbl">PENGATURAN</div><h2>Kompresi &amp; unduh</h2>
+<p class="sub">Pilih target ukuran per gambar, kualitas dicari otomatis setinggi mungkin.</p>
+<div class="cur"><div><small>Ukuran saat ini (sebelum dikompres)</small><b id="icur">—</b></div><span class="mut" id="icurs"></span></div>
+<div class="fl">Target ukuran per gambar</div>
+<div class="tiles" id="ipr"></div>
+<div class="fl">Pengaturan lanjutan</div>
+<div class="fields">
+<label class="fld"><span>Target ukuran</span><div class="inp"><input id="itg" type="number" min="5" value="200"><em>KB</em></div></label>
+<label class="fld"><span>Format hasil</span><div class="inp"><select id="ifm"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div></label>
+<label class="fld"><span>Sisi terpanjang maks</span><div class="inp"><input id="imx" type="number" min="100" placeholder="Otomatis"><em>px</em></div></label>
+</div>
+<div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>Jika target belum tercapai, ukuran piksel ikut dikecilkan otomatis. Gambar yang sudah di bawah target tidak diubah. Gunakan ⟳ pada gambar untuk memutar.</span></div>
+<button class="p wide" id="igo">Kompres gambar</button>
+<div class="prog" id="ipgb" hidden><i id="ipgi"></i></div>
+<div id="ist" role="status"></div>
+<div class="res" id="ires" hidden><div class="rh"><span class="rk">✓</span><div class="grow"><b>Gambar siap diunduh</b><div class="mut" id="irs"></div></div></div>
+<div class="stats"><div><small>Sebelum</small><b id="irb"></b></div><div><small>Sesudah</small><b id="ira"></b></div><div class="sv"><small>Hemat</small><b id="irp"></b></div></div>
+<button class="p wide" id="izip"><svg class="dl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="izt">Unduh semua</span></button></div>
+<div class="warn" id="irw" hidden></div>
+</section>
+</div>
+<div class="ft">KUA KECAMATAN WULUHAN · KEMENTERIAN AGAMA RI<div class="cr">Aplikasi ini dibuat dan dikembangkan oleh:<br><b>Muhammad Hasbi Assiddiqi</b> | Penghulu KUA Wuluhan.</div></div></main>
+
+<div id="vw"><div class="vb"><b id="vt"></b><span class="grow"></span><button class="sm" id="vm" aria-label="Perkecil">−</button><span id="vz" class="mut">100%</span><button class="sm" id="vp" aria-label="Perbesar">+</button><button class="sm" id="vx" aria-label="Tutup">✕</button></div><div class="vs"><div id="vc"></div></div></div>
+<div id="dlg"><div><b>✍️ Gambar tanda tangan</b>
+<p class="mut">Gunakan mouse atau jari. Latar otomatis transparan.</p>
+<canvas id="dc" width="720" height="260"></canvas>
+<div class="row">Warna <input type="color" id="dco" value="#111111"><span class="grow"></span><button id="dcl">Hapus</button><button id="dcx">Batal</button><button class="p" id="dok">Pakai</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let files=[],pages=[],sig=null,stamp=null,fid=0,result=null;const cache=new Map();
+let selMode=false;const psel=new Set(),fsel=new Set();
+const TR='<svg class="tr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+const STP='<svg class="si" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-width="1.8"/><circle cx="12" cy="12" r="7.6" stroke-width="1.1" stroke-dasharray="1.7 1.2"/><polygon points="12,7.8 13,10.62 15.99,10.7 13.62,12.53 14.47,15.4 12,13.7 9.53,15.4 10.38,12.53 8.01,10.7 11,10.62" fill="currentColor" stroke="none"/></svg>',PI='<svg class="pi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e5252a"/><path d="M14 2l5 5h-4a1 1 0 0 1-1-1z" fill="#ff9a9d"/><text x="11.6" y="17.6" font-size="6.4" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif">PDF</text></svg>';
+const msg=t=>$('#st').textContent=t;
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const readURL=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+
+async function addFiles(list){
+  for(const f of list){
+    if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf')continue;
+    try{
+      const doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+      const o={id:++fid,name:f.name,doc,n:doc.numPages,size:f.size};files.push(o);
+      for(let i=1;i<=o.n;i++)pages.push({f:o,n:i,rot:0,ov:[]});
+    }catch(e){msg('Gagal membuka '+f.name+' (rusak atau berkata sandi).')}
+  }
+  render();
+}
+const sizeNow=()=>{let t=0,all=true;files.forEach(o=>{const k=pages.filter(p=>p.f===o).length;if(k!==o.n)all=false;t+=o.size*k/o.n});return{t,exact:all}};
+function renderSize(){const z=sizeNow();$('#cur').textContent=files.length?(z.exact?'':'≈ ')+fmtKB(z.t):'—';
+  $('#curs').textContent=files.length?files.length+' file · '+pages.length+' halaman'+(z.exact?'':' · perkiraan'):''}
+function renderFiles(){
+  const fl=$('#fl');fl.textContent='';
+  if(files.length>1){
+    const h=mk('div','hd'),la=mk('label'),all=mk('input');la.style.cssText='display:flex;gap:6px;align-items:center';
+    all.type='checkbox';all.checked=files.every(o=>fsel.has(o.id));
+    all.onchange=()=>{files.forEach(o=>all.checked?fsel.add(o.id):fsel.delete(o.id));renderFiles()};
+    la.append(all,document.createTextNode('Pilih semua'));
+    const n=files.filter(o=>fsel.has(o.id)).length,del=mk('button','sm','Hapus terpilih ('+n+')');del.disabled=!n;
+    del.onclick=()=>{const ids=new Set(files.filter(o=>fsel.has(o.id)).map(o=>o.id));files=files.filter(o=>!ids.has(o.id));pages=pages.filter(p=>!ids.has(p.f.id));fsel.clear();render()};
+    h.append(la,del);fl.append(h)}
+  files.forEach(o=>{const r=mk('div','row'),cb=mk('input');cb.type='checkbox';cb.checked=fsel.has(o.id);
+    cb.onchange=()=>{cb.checked?fsel.add(o.id):fsel.delete(o.id);renderFiles()};
+    const ic=mk('span');ic.innerHTML=PI;const nm=mk('span','grow',o.name+' · '+o.n+' hal');
+    const b=mk('button','sm','✕');b.title='Hapus file ini';b.onclick=()=>{fsel.delete(o.id);files=files.filter(x=>x!==o);pages=pages.filter(p=>p.f!==o);render()};
+    r.append(cb,ic,nm,b);fl.append(r)});
+}
+function renderTb(){
+  const t=$('#ptb');t.textContent='';
+  if(!pages.length){selMode=false;psel.clear();return}
+  const K=(txt,f,cls)=>{const b=mk('button',cls||'sm',txt);b.onclick=f;t.append(b);return b};
+  if(!selMode){K('☑ Pilih beberapa halaman',()=>{selMode=true;render()});return}
+  const n=pages.filter(p=>psel.has(p)).length;
+  K('Pilih semua',()=>{pages.forEach(p=>psel.add(p));render()});
+  K('Kosongkan',()=>{psel.clear();render()});
+  const d=K('Hapus terpilih ('+n+')',()=>{pages=pages.filter(p=>!psel.has(p));psel.clear();selMode=false;render()});d.disabled=!n;
+  K('Selesai',()=>{selMode=false;psel.clear();render()},'sm act');
+}
+function render(){
+  renderFiles();
+  $('#s2').hidden=$('#s3').hidden=!pages.length;
+  const g=$('#grid');g.textContent='';pages.forEach((p,i)=>g.append(card(p,i)));
+  $('#cnt').textContent=pages.length+' halaman.';result=null;$('#res').hidden=true;$('#rw').hidden=true;renderTb();renderSize();
+}
+function add(p,it,kind,w,x,y){if(!it){toast('Siapkan '+kind+' dulu di bagian atas.');return}p.ov.push({img:it.img,kind,w,x,y});render()}
+function place(im,o){im.style.left=o.x*100+'%';im.style.top=o.y*100+'%';im.style.width=o.w*100+'%'}
+function drag(im,o,pv){im.onpointerdown=e=>{e.preventDefault();im.setPointerCapture(e.pointerId);
+  const r=pv.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y;
+  im.onpointermove=m=>{o.x=Math.min(1,Math.max(-.2,ox+(m.clientX-sx)/r.width));o.y=Math.min(1,Math.max(-.1,oy+(m.clientY-sy)/r.height));place(im,o)};
+  im.onpointerup=()=>{im.onpointermove=null}}}
+/* tekan lama untuk memindah urutan */
+let dragging=null;
+document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
+function lp(pv,c,i){
+  let t=null,sx=0,sy=0;
+  pv.oncontextmenu=e=>e.preventDefault();
+  const stop=e=>{if(t&&(e.type!=='pointermove'||Math.hypot(e.clientX-sx,e.clientY-sy)>8)){clearTimeout(t);t=null}};
+  pv.addEventListener('pointerdown',e=>{if(selMode||e.target.classList.contains('ov')||e.button>0)return;sx=e.clientX;sy=e.clientY;t=setTimeout(()=>{t=null;lift(c,i,sx,sy)},400)});
+  ['pointermove','pointerup','pointercancel'].forEach(n=>pv.addEventListener(n,stop));
+}
+function lift(c,i,sx,sy){
+  const g=$('#grid'),x0=scrollX,y0=scrollY;let to=i,hot=null;dragging=true;
+  c.classList.add('lift');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+  const mv=m=>{
+    c.style.transform='translate('+(m.clientX-sx+scrollX-x0)+'px,'+(m.clientY-sy+scrollY-y0)+'px) scale(1.05)';
+    const el=document.elementFromPoint(m.clientX,m.clientY),tc=el&&el.closest&&el.closest('.card');
+    if(hot)hot.classList.remove('drop');hot=null;
+    if(tc&&tc!==c&&tc.parentNode===g){hot=tc;tc.classList.add('drop');to=[...g.children].indexOf(tc)}
+    if(m.clientY<90)scrollBy(0,-14);else if(m.clientY>innerHeight-90)scrollBy(0,14);
+  };
+  const up=()=>end(true),cc=()=>end(false);
+  const end=ok=>{
+    document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cc);
+    dragging=null;lastDrag=Date.now();
+    if(ok&&hot&&to!==i){const[p]=pages.splice(i,1);pages.splice(to,0,p);render()}
+    else{c.classList.remove('lift');c.style.transform='';if(hot)hot.classList.remove('drop')}
+  };
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cc);
+}
+let tt=null,tm=null;
+function toast(t){if(!tt){tt=mk('div','toast');document.body.append(tt)}tt.textContent=t;tt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove('on'),2600)}
+async function dlPage(p,i){
+  toast('Menyiapkan halaman '+(i+1)+'…');
+  try{
+    const c=await draw(p,0,200/72),x=c.getContext('2d');
+    p.ov.forEach(o=>{const w=o.w*c.width,h=w*o.img.naturalHeight/o.img.naturalWidth;x.drawImage(o.img,o.x*c.width,o.y*c.height,w,h)});
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+    await saveFile(p.f.name.replace(/\.pdf$/i,'')+'-hal'+(i+1)+'.jpg',b,toast);
+  }catch(e){toast('Gagal membuat gambar halaman.')}
+}
+let lastDrag=0,zoom=1,vtk=0;
+function setZoom(z){zoom=Math.min(4,Math.max(1,z));$('#vc').style.width=zoom*100+'%';$('#vz').textContent=Math.round(zoom*100)+'%'}
+async function openView(p,i){
+  const tk=++vtk,box=$('#vc');
+  $('#vw').classList.add('on');document.body.style.overflow='hidden';
+  $('#vt').textContent='Halaman '+(i+1);setZoom(1);box.textContent='';
+  const ld=mk('div','vl','Memuat halaman…');box.append(ld);
+  try{
+    const c=await draw(p,2600);if(tk!==vtk)return;
+    c.style.cssText='width:100%;height:auto;display:block';box.textContent='';box.append(c);
+    p.ov.forEach(o=>{const im=new Image();im.src=o.img.src;im.className='ov';im.draggable=false;place(im,o);drag(im,o,box);box.append(im)});
+  }catch(e){if(tk===vtk)ld.textContent='Gagal memuat halaman.'}
+}
+function closeView(){vtk++;$('#vw').classList.remove('on');document.body.style.overflow='';$('#vc').textContent='';render()}
+function card(p,i){
+  const c=mk('div','card'),pv=mk('div','pv'),cv=mk('canvas');pv.append(cv);thumb(p,cv);lp(pv,c,i);cv.style.cursor='zoom-in';cv.onclick=()=>{if(selMode||Date.now()-lastDrag<400)return;openView(p,i)};
+  if(selMode){c.classList.toggle('sel',psel.has(p));pv.addEventListener('click',()=>{psel.has(p)?psel.delete(p):psel.add(p);c.classList.toggle('sel',psel.has(p));renderTb()})}
+  p.ov.forEach(o=>{const im=new Image();im.src=o.img.src;im.className='ov';im.draggable=false;place(im,o);drag(im,o,pv);pv.append(im)});
+  c.append(pv,mk('div','mut cap','Hal. '+(i+1)+' · '+p.f.name));
+  const bar=mk('div','bar'),B=(t,f,ti)=>{const b=mk('button','sm');b.innerHTML=t;b.title=ti;b.onclick=f;bar.append(b)};
+  B('⟳',()=>{p.rot=(p.rot+90)%360;render()},'Putar 90°');
+  B('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></svg>',()=>openView(p,i),'Lihat lebih besar dan tajam');
+  B(TR,()=>{pages.splice(i,1);render()},'Hapus halaman');bar.lastChild.classList.add('del');
+  B(DL,()=>dlPage(p,i),'Unduh halaman ini sebagai gambar');
+  B('✍️',()=>add(p,sig,'TTD',.25,.55,.78),'Tempel TTD');B(STP,()=>add(p,stamp,'stempel',.2,.3,.74),'Tempel stempel');
+  c.append(bar);
+  p.ov.forEach((o,k)=>{const r=mk('div','row');r.append(mk('span','mut',o.kind));
+    const s=mk('input','grow');s.type='range';s.min=5;s.max=80;s.value=o.w*100;
+    s.oninput=()=>{o.w=s.value/100;pv.querySelectorAll('.ov')[k].style.width=s.value+'%'};
+    const x=mk('button','sm','✕');x.onclick=()=>{p.ov.splice(k,1);render()};r.append(s,x);c.append(r)});
+  return c;
+}
+async function draw(p,width,scale){
+  const pg=await p.f.doc.getPage(p.n),rot=(pg.rotate+p.rot)%360;
+  if(width)scale=width/pg.getViewport({scale:1,rotation:rot}).width;
+  const vp=pg.getViewport({scale,rotation:rot}),c=mk('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:vp}).promise;return c;
+}
+async function thumb(p,cv){
+  const k=p.f.id+':'+p.n+':'+p.rot;let s=cache.get(k);if(!s){s=await draw(p,480);cache.set(k,s)}
+  cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);
+}
+/* TTD & stempel */
+async function setItem(kind,url){const img=await loadImg(url);const it={img};
+  const box=kind==='sig'?$('#sp'):$('#tp');box.textContent='';box.append(img.cloneNode());box.append(mk('div','mut','Siap ditempel'));
+  if(kind==='sig')sig=it;else stamp=it}
+$('#fs').onchange=async e=>{if(e.target.files[0])setItem('sig',await readURL(e.target.files[0]))};
+$('#ft').onchange=async e=>{if(e.target.files[0])setItem('st',await readURL(e.target.files[0]))};
+const dc=$('#dc'),dx=dc.getContext('2d');let dr=false;
+const pt=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)*dc.width/r.width,(e.clientY-r.top)*dc.height/r.height]};
+dc.onpointerdown=e=>{dr=true;dc.setPointerCapture(e.pointerId);dx.lineWidth=4;dx.lineCap=dx.lineJoin='round';dx.strokeStyle=$('#dco').value;dx.beginPath();const p=pt(e);dx.moveTo(p[0],p[1]);dx.lineTo(p[0]+.1,p[1]);dx.stroke()};
+dc.onpointermove=e=>{if(!dr)return;const p=pt(e);dx.lineTo(p[0],p[1]);dx.stroke()};
+dc.onpointerup=()=>dr=false;
+$('#bd').onclick=()=>{dx.clearRect(0,0,dc.width,dc.height);$('#dlg').classList.add('on')};
+$('#dcl').onclick=()=>dx.clearRect(0,0,dc.width,dc.height);
+$('#dcx').onclick=()=>$('#dlg').classList.remove('on');
+function trim(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;const o=mk('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o.toDataURL('image/png')}
+$('#dok').onclick=()=>{const u=trim(dc);if(!u){msg('Gambar tanda tangan dulu.');return}$('#dlg').classList.remove('on');setItem('sig',u)};
+/* Kompresi */
+const LV=[['Ringan',90,200,'Kualitas terbaik'],['Sedang',65,150,'Seimbang'],['Kuat',50,120,'Lebih kecil'],['Ekstrem',40,100,'Paling kecil']];
+LV.forEach((l,i)=>{const b=mk('button','tile');b.append(mk('b','',l[0]),mk('small','',l[3]));b.onclick=()=>{$('#q').value=l[1];$('#dpi').value=l[2];[...$('#lv').children].forEach(x=>x.classList.remove('act'));b.classList.add('act')};if(i==1)b.classList.add('act');$('#lv').append(b)});
+const enc=(cs,q)=>Promise.all(cs.map(c=>new Promise(r=>c.toBlob(r,'image/jpeg',q))));
+$('#go').onclick=async()=>{
+  if(!pages.length)return;const btn=$('#go');btn.disabled=true;$('#res').hidden=true;$('#rw').hidden=true;$('#pgb').hidden=false;$('#pgi').style.width='0%';
+  try{
+    const dpi=Math.min(300,Math.max(72,+$('#dpi').value||150)),q0=Math.min(95,Math.max(40,+$('#q').value||65))/100,tg=(+$('#ptg').value||0)*1024;
+    const cs=[];
+    for(let i=0;i<pages.length;i++){msg('Merender halaman '+(i+1)+' dari '+pages.length+'…');$('#pgi').style.width=Math.round(i/pages.length*80)+'%';
+      const p=pages[i],c=await draw(p,0,dpi/72),x=c.getContext('2d');
+      p.ov.forEach(o=>{const w=o.w*c.width,h=w*o.img.naturalHeight/o.img.naturalWidth;x.drawImage(o.img,o.x*c.width,o.y*c.height,w,h)});cs.push(c)}
+    msg('Mengompres…');$('#pgi').style.width='88%';let bl,warn='';
+    if(tg){
+      const sum=b=>b.reduce((a,x)=>a+x.size,0);
+      const shrink=(c,s)=>{const o=mk('canvas');o.width=Math.max(1,Math.round(c.width*s));o.height=Math.max(1,Math.round(c.height*s));const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o};
+      const fit=async cv=>{const b0=await enc(cv,.4);if(sum(b0)>tg)return{min:b0};let ok=b0,lo=.4,hi=.92;
+        for(let k=0;k<6;k++){const m=(lo+hi)/2,b=await enc(cv,m);if(sum(b)<=tg){ok=b;lo=m}else hi=m}return{ok}};
+      let sc=1,r=await fit(cs);
+      while(!r.ok){const nsc=Math.max(60/dpi,sc*Math.max(.45,Math.min(.85,Math.sqrt(tg/sum(r.min))*.95)));if(nsc>=sc-.01)break;sc=nsc;msg('Menyesuaikan resolusi…');r=await fit(cs.map(c=>shrink(c,sc)))}
+      if(r.ok){bl=r.ok}else{bl=r.min;warn=' Target '+Math.round(tg/1024)+' KB belum tercapai tanpa membuat halaman sulit dibaca (±'+Math.round(tg/1024/pages.length*10)/10+' KB per halaman). Coba target lebih besar, hapus halaman yang tidak perlu, atau bagi file jadi beberapa bagian.'}
+      if(sc<1)warn=' Resolusi diturunkan otomatis ke ±'+Math.round(dpi*sc)+' DPI.'+warn;
+    }else bl=await enc(cs,q0);
+    const pdf=await PDFLib.PDFDocument.create();
+    for(let i=0;i<cs.length;i++){const im=await pdf.embedJpg(new Uint8Array(await bl[i].arrayBuffer())),c=cs[i];
+      if($('#a4').checked){const ls=c.width>c.height,W=ls?841.89:595.28,H=ls?595.28:841.89,s=Math.min(W/c.width,H/c.height),w=c.width*s,h=c.height*s;
+        pdf.addPage([W,H]).drawImage(im,{x:(W-w)/2,y:(H-h)/2,width:w,height:h})}
+      else{const w=c.width*72/dpi,h=c.height*72/dpi;pdf.addPage([w,h]).drawImage(im,{x:0,y:0,width:w,height:h})}}
+    result=await pdf.save();
+    msg('');$('#pgi').style.width='100%';const sn=sizeNow(),bf=sn.t,pc=bf>0?Math.round((1-result.length/bf)*100):0;
+    if(pc<0)warn+=' Ukuran hasil lebih besar dari file asli karena halaman diubah menjadi gambar. Coba tingkat kompresi lebih kuat atau pakai file asli.';
+    $('#rt').textContent='PDF siap diunduh';$('#rs').textContent=pages.length+' halaman'+(tg?' · target '+fmtKB(tg):'');
+    $('#rb').textContent=(sn.exact?'':'≈ ')+fmtKB(bf);$('#ra').textContent=fmtKB(result.length);
+    $('#rp').textContent=pc>=0?pc+'%':'+'+Math.abs(pc)+'%';$('#rp').previousElementSibling.textContent=pc>=0?'Hemat':'Bertambah';$('#rp').parentNode.classList.toggle('bad',pc<0);const w=$('#rw');w.textContent=warn.trim();w.hidden=!warn.trim();$('#res').hidden=false;
+  }catch(e){msg('Terjadi kesalahan saat memproses. Coba kurangi DPI atau jumlah halaman.')}
+  $('#pgb').hidden=true;btn.disabled=false;
+};
+$('#sv').onclick=()=>{if(result)saveFile('dokumen-gabungan.pdf',new Blob([result],{type:'application/pdf'}),msg)};
+/* ===== Edit Gambar ===== */
+let imgs=[],iid=0;
+const DL='<svg class="dl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+const ist=t=>$('#ist').textContent=t,fmtKB=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+async function saveFile(name,data,say){let d=null;try{d=await window.claude?.use('downloads')}catch(e){}
+  if(d){try{await d.save({filename:name,data})}catch(e){say(e&&e.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan file.')}return}
+  try{const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){say('Gagal menyimpan file.')}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('act',x===b));$('#tab-pdf').hidden=b.dataset.t!=='pdf';$('#tab-img').hidden=b.dataset.t!=='img'});
+[[100,'100 KB','Sangat kecil'],[200,'200 KB','Kecil'],[500,'500 KB','Seimbang'],[1024,'1 MB','Tajam']].forEach(([v,l,d])=>{const b=mk('button','tile');b.append(mk('b','',l),mk('small','',d));b.onclick=()=>{$('#itg').value=v;mark()};$('#ipr').append(b)});
+const mark=()=>{const v=+$('#itg').value;[...$('#ipr').children].forEach((b,k)=>b.classList.toggle('act',[100,200,500,1024][k]===v))};
+$('#itg').oninput=mark;mark();
+async function addImgs(list){
+  for(const f of list){if(!/^image\//.test(f.type))continue;
+    try{const url=URL.createObjectURL(f),img=await loadImg(url);imgs.push({id:++iid,file:f,img,url,rot:0,out:null,oname:''})}catch(e){ist('Gagal membuka '+f.name+'.')}}
+  irender();
+}
+function irender(){
+  const L=$('#ilist');L.textContent='';
+  imgs.forEach((it,k)=>{
+    const r=mk('div','it'),th=new Image();th.src=it.url;th.style.transform='rotate('+it.rot+'deg)';
+    const m=mk('div','grow');m.append(mk('div','',it.file.name));
+    m.append(mk('div','mut',it.img.naturalWidth+'×'+it.img.naturalHeight+' · '+fmtKB(it.file.size)+(it.out?' → '+fmtKB(it.out.size)+' ✓':'')));
+    const rb=mk('button','sm','⟳');rb.title='Putar 90°';rb.onclick=()=>{it.rot=(it.rot+90)%360;it.out=null;irender()};
+    const x=mk('button','sm','✕');x.title='Hapus';x.onclick=()=>{URL.revokeObjectURL(it.url);imgs.splice(k,1);irender()};
+    r.append(th,m,rb);
+    if(it.out){const sv=mk('button','sm');sv.innerHTML=DL;sv.title='Unduh';sv.onclick=()=>saveFile(it.oname,it.out,ist);r.append(sv)}
+    r.append(x);L.append(r)});
+  const tb=imgs.reduce((a,i)=>a+i.file.size,0),done=imgs.length>0&&imgs.every(i=>i.out);
+  $('#icur').textContent=imgs.length?fmtKB(tb):'—';$('#icurs').textContent=imgs.length?imgs.length+' gambar':'';
+  $('#ires').hidden=!done;
+  if(done){const ta=imgs.reduce((a,i)=>a+i.out.size,0),pc=Math.round((1-ta/tb)*100);
+    $('#irb').textContent=fmtKB(tb);$('#ira').textContent=fmtKB(ta);$('#irp').textContent=pc>=0?pc+'%':'+'+Math.abs(pc)+'%';
+    $('#irp').previousElementSibling.textContent=pc>=0?'Hemat':'Bertambah';$('#irp').parentNode.classList.toggle('bad',pc<0);
+    $('#irs').textContent=imgs.length+' gambar';$('#izt').textContent=imgs.length>1?'Unduh semua':'Unduh gambar'}
+}
+async function compImg(it,tg,mime,mx){
+  const ext=mime==='image/webp'?'webp':'jpg';it.oname=it.file.name.replace(/\.[^.]+$/,'')+'-kompres.'+ext;
+  if(it.file.size<=tg&&!it.rot&&!mx){it.oname=it.file.name;return it.file}
+  const im=it.img,sw=it.rot%180?im.naturalHeight:im.naturalWidth,sh=it.rot%180?im.naturalWidth:im.naturalHeight;
+  let sc=mx?Math.min(1,mx/Math.max(sw,sh)):1;
+  const toB=(c,q)=>new Promise(r=>c.toBlob(r,mime,q));
+  const make=s=>{const c=mk('canvas');c.width=Math.max(1,Math.round(sw*s));c.height=Math.max(1,Math.round(sh*s));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(it.rot*Math.PI/180);
+    const iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,-iw/2,-ih/2,iw,ih);return c};
+  let last=null;
+  for(let n=0;n<8;n++){
+    const c=make(sc),b=await toB(c,.95);if(b.size<=tg)return b;
+    let lo=.3;const bl=await toB(c,lo);last=bl;
+    if(bl.size>tg){sc*=Math.max(.4,Math.min(.9,Math.sqrt(tg/bl.size)*.97));continue}
+    let hi=.95,ok=bl;
+    for(let k=0;k<7;k++){const m=(lo+hi)/2,bm=await toB(c,m);if(bm.size<=tg){ok=bm;lo=m}else hi=m}
+    return ok;
+  }
+  return last;
+}
+$('#igo').onclick=async()=>{
+  if(!imgs.length){ist('Pilih gambar dulu.');return}
+  const tg=Math.max(5,+$('#itg').value||200)*1024,mime=$('#ifm').value,mx=+$('#imx').value||0,btn=$('#igo');
+  btn.disabled=true;let miss=0;$('#ires').hidden=true;$('#irw').hidden=true;$('#ipgb').hidden=false;$('#ipgi').style.width='0%';
+  try{for(let k=0;k<imgs.length;k++){ist('Memproses '+(k+1)+' dari '+imgs.length+'…');$('#ipgi').style.width=Math.round(k/imgs.length*100)+'%';const it=imgs[k];it.out=await compImg(it,tg,mime,mx);if(it.out.size>tg)miss++}
+    ist('');if(miss){const w=$('#irw');w.textContent=miss+' gambar belum mencapai target karena sudah di batas kualitas minimum. Coba target lebih besar.';w.hidden=false}}
+  catch(e){ist('Terjadi kesalahan saat memproses gambar.')}
+  $('#ipgb').hidden=true;btn.disabled=false;irender();
+};
+$('#izip').onclick=async()=>{
+  const L=imgs.filter(i=>i.out);
+  for(let k=0;k<L.length;k++){ist('Mengunduh '+(k+1)+' dari '+L.length+'…');await saveFile(L[k].oname,L[k].out,ist);await new Promise(r=>setTimeout(r,500))}
+  ist('Selesai mengunduh '+L.length+' gambar.');
+};
+const idz=$('#idz'),ifi=$('#ifi');idz.onclick=()=>ifi.click();ifi.onchange=()=>{addImgs([...ifi.files]);ifi.value=''};
+idz.ondragover=e=>{e.preventDefault();idz.classList.add('on')};idz.ondragleave=()=>idz.classList.remove('on');
+idz.ondrop=e=>{e.preventDefault();idz.classList.remove('on');addImgs([...e.dataTransfer.files])};
+/* tema & animasi logo */
+(()=>{const b=$('#tg'),R=document.documentElement,K='edit_in_theme';
+const SUN='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>';
+let t=null;try{t=localStorage.getItem(K)}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const ap=()=>{R.dataset.theme=t;b.innerHTML=t==='dark'?MOON:SUN;const l=t==='dark'?'Mode gelap (ketuk untuk terang)':'Mode terang (ketuk untuk gelap)';b.title=l;b.setAttribute('aria-label',l)};
+b.onclick=()=>{t=t==='dark'?'light':'dark';try{localStorage.setItem(K,t)}catch(e){}ap();b.classList.remove('rot');void b.offsetWidth;b.classList.add('rot')};
+ap();
+const ic=$('.appicon');ic.onclick=()=>{ic.classList.remove('spin');void ic.offsetWidth;ic.classList.add('spin')};
+})();
+$('#vx').onclick=closeView;$('#vp').onclick=()=>setZoom(zoom+.5);$('#vm').onclick=()=>setZoom(zoom-.5);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#vw').classList.contains('on'))closeView()});
+/* input */
+const dz=$('#dz'),fi=$('#fi');dz.onclick=()=>fi.click();fi.onchange=()=>{addFiles([...fi.files]);fi.value=''};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');addFiles([...e.dataTransfer.files])};
+</script></body></html>
